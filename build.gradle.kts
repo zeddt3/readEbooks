@@ -11,4 +11,8 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.protobuf) apply false
     alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.detekt) apply false
+    // spotless + detekt for the whole repository (all modules, build-logic, Gradle scripts).
+    id("readebooks.quality")
 }
