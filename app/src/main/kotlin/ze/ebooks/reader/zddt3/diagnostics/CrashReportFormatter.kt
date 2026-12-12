@@ -1,11 +1,7 @@
 package ze.ebooks.reader.zddt3.diagnostics
 
 /** Non-identifying facts about the build and device platform included in a crash report. */
-data class AppInfo(
-    val versionName: String,
-    val versionCode: Int,
-    val sdkInt: Int,
-)
+data class AppInfo(val versionName: String, val versionCode: Int, val sdkInt: Int)
 
 /**
  * Formats an anonymized crash report.

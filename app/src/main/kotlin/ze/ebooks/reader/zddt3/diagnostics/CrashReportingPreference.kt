@@ -13,9 +13,8 @@ interface CrashReportingPreference {
  *
  * TODO(T1.18): move this flag into the DataStore settings of :core:datastore and expose the toggle in Settings.
  */
-class SharedPreferencesCrashReportingPreference(
-    private val preferences: SharedPreferences,
-) : CrashReportingPreference {
+class SharedPreferencesCrashReportingPreference(private val preferences: SharedPreferences) :
+    CrashReportingPreference {
     override var isEnabled: Boolean
         get() = preferences.getBoolean(KEY_ENABLED, false)
         set(value) = preferences.edit { putBoolean(KEY_ENABLED, value) }
