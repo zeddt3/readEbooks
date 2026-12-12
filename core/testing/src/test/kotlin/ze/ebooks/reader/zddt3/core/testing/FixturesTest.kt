@@ -1,5 +1,10 @@
 package ze.ebooks.reader.zddt3.core.testing
 
+import java.io.ByteArrayInputStream
+import java.nio.charset.Charset
+import java.text.Normalizer
+import java.util.zip.ZipException
+import java.util.zip.ZipInputStream
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -7,11 +12,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
-import java.io.ByteArrayInputStream
-import java.nio.charset.Charset
-import java.text.Normalizer
-import java.util.zip.ZipException
-import java.util.zip.ZipInputStream
 
 /** T0.6: the committed fixtures (docs/specs.md "Dữ liệu test (fixtures)") are on the classpath and sane. */
 class FixturesTest {
@@ -39,8 +39,14 @@ class FixturesTest {
     @Test
     fun `T0_6 committed fixtures stay under 1 MB in total`() {
         val total = listOf(
-            "tiny.epub", "truncated.epub", "vi-cp1258.txt", "vi-utf16.txt",
-            "small.pdf", "sample.fb2", "sample.docx", "sample.odt",
+            "tiny.epub",
+            "truncated.epub",
+            "vi-cp1258.txt",
+            "vi-utf16.txt",
+            "small.pdf",
+            "sample.fb2",
+            "sample.docx",
+            "sample.odt",
         ).sumOf { bytes(it).size }
         assertTrue(total < 1_000_000, "committed fixtures are $total bytes")
     }
@@ -104,9 +110,8 @@ class FixturesTest {
         assertTrue("type=\"note\"" in xml)
     }
 
-    private fun writeTemp(data: ByteArray): java.io.File =
-        java.io.File.createTempFile("truncated", ".epub").apply {
-            deleteOnExit()
-            writeBytes(data)
-        }
+    private fun writeTemp(data: ByteArray): java.io.File = java.io.File.createTempFile("truncated", ".epub").apply {
+        deleteOnExit()
+        writeBytes(data)
+    }
 }

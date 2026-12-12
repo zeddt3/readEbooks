@@ -1,5 +1,5 @@
-import org.gradle.api.file.FileSystemOperations
 import javax.inject.Inject
+import org.gradle.api.file.FileSystemOperations
 
 plugins {
     // Compose: FakeReaderNavigator implements the @Composable ReaderNavigator.Content.
