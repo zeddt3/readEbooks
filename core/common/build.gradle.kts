@@ -1,5 +1,6 @@
 plugins {
     id("readebooks.android.library")
+    id("readebooks.hilt")
 }
 
 dependencies {
