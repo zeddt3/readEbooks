@@ -1,5 +1,6 @@
 package ze.ebooks.reader.zddt3.core.testing
 
+import java.io.OutputStream
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -7,7 +8,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import ze.ebooks.reader.zddt3.core.model.Annotation
 import ze.ebooks.reader.zddt3.domain.AnnotationRepository
-import java.io.OutputStream
 
 /**
  * In-memory [AnnotationRepository] (ANN-01..04).
