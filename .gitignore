@@ -23,3 +23,7 @@ keystore.properties
 
 # Large generated test fixtures (see docs/specs.md "Dữ liệu test")
 core/testing/src/main/**/fixtures/generated/
+
+# Fixture generator virtualenv (tools/fixtures/setup_venv.py)
+tools/fixtures/.venv/
+__pycache__/
