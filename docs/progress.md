@@ -9,7 +9,7 @@ Trạng thái: `todo` · `in progress` · `in review` · `done` · `blocked`. C�
 | T0.3 | Design system Material 3 (sáng/tối), khung 9 route với màn hình placeh | in review | task/T0.3-design-system-routes |
 | T0.2 | CI GitHub Actions: spotless, detekt, lint, unit test, build AAB, cache | in progress | task/T0.2-ci (WIP, unverified) |
 | T0.3 | Design system Material 3 (sáng/tối), khung 9 route với màn hình placeh | todo | |
-| T0.4 | Room schema v1 đúng Mô hình dữ liệu, DAO, FTS, export schema JSON | todo | |
+| T0.4 | Room schema v1 đúng Mô hình dữ liệu, DAO, FTS, export schema JSON | in review | task/T0.4-room-schema |
 | T0.5 | Tạo đúng chữ ký Hợp đồng code + bản fake trong `:core:testing` | todo | |
 | T0.6 | Script sinh fixtures + task Gradle `generateFixtures` | todo | |
 | T0.7 | Hàm fingerprint theo thuật toán cố định | todo | |

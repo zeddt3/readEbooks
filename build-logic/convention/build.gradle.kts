@@ -42,6 +42,10 @@ gradlePlugin {
             id = "readebooks.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
+        register("androidRoom") {
+            id = "readebooks.android.room"
+            implementationClass = "AndroidRoomConventionPlugin"
+        }
         register("hilt") {
             id = "readebooks.hilt"
             implementationClass = "HiltConventionPlugin"
