@@ -1,5 +1,6 @@
 package ze.ebooks.reader.zddt3.core.testing
 
+import kotlin.time.Duration
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -14,7 +15,6 @@ import ze.ebooks.reader.zddt3.domain.BookGroupKind
 import ze.ebooks.reader.zddt3.domain.LibraryQuery
 import ze.ebooks.reader.zddt3.domain.LibraryRepository
 import ze.ebooks.reader.zddt3.domain.LibrarySort
-import kotlin.time.Duration
 
 /**
  * In-memory [LibraryRepository] (LIB-01..06).
@@ -88,17 +88,17 @@ class FakeLibraryRepository : LibraryRepository {
         }
     }
 
-    private fun Entry.matches(query: LibraryQuery): Boolean {
-        if (hidden) return false
-        if (query.status != null && summary.status != query.status) return false
-        if (query.favoritesOnly && !summary.favorite) return false
-        val text = query.searchText.trim()
-        if (text.isNotEmpty() &&
-            !summary.title.contains(text, ignoreCase = true) &&
-            summary.authors.none { it.contains(text, ignoreCase = true) }
-        ) {
-            return false
-        }
+    private fun Entry.matches(query: LibraryQuery): Boolean = !hidden &&
+        (query.status == null || summary.status == query.status) &&
+        (!query.favoritesOnly || summary.favorite) &&
+        matchesText(query.searchText.trim()) &&
+        matchesGroup(query)
+
+    private fun Entry.matchesText(text: String): Boolean = text.isEmpty() ||
+        summary.title.contains(text, ignoreCase = true) ||
+        summary.authors.any { it.contains(text, ignoreCase = true) }
+
+    private fun Entry.matchesGroup(query: LibraryQuery): Boolean {
         val group = query.group ?: return true
         return when (group.kind) {
             BookGroupKind.AUTHOR -> group.key in summary.authors
