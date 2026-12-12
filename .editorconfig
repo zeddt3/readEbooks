@@ -11,8 +11,8 @@ trim_trailing_whitespace = true
 [*.{kts,kt}]
 ktlint_code_style = android_studio
 max_line_length = 120
-# Compose: @Composable functions are PascalCase.
-ktlint_function_naming_ignore_when_annotated_with = Composable
+# Compose: @Composable functions are PascalCase. Tests embed spec/AT IDs (CLAUDE.md: AT_13_...).
+ktlint_function_naming_ignore_when_annotated_with = Composable, Test, ParameterizedTest
 # Keep trailing commas (android_studio style disables them; the codebase already uses them).
 ij_kotlin_allow_trailing_comma = true
 ij_kotlin_allow_trailing_comma_on_call_site = true
