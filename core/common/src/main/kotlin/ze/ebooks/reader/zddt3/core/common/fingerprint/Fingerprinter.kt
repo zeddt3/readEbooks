@@ -31,15 +31,13 @@ import ze.ebooks.reader.zddt3.core.model.Res
  * The file descriptor must be seekable (a regular file); pipes or sockets yield [ReaderError.Corrupted].
  * ZIP entries (`BookSource.ZipEntry`) are out of scope here (T2.6).
  */
-class Fingerprinter @Inject constructor(
-    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-) {
+class Fingerprinter @Inject constructor(@param:IoDispatcher private val ioDispatcher: CoroutineDispatcher) {
     /** Fingerprint of a local [file]. */
     suspend fun fingerprint(file: File): Res<Fingerprint> = withContext(ioDispatcher) {
         guard {
             val stream = try {
                 FileInputStream(file)
-            } catch (e: FileNotFoundException) {
+            } catch (ignored: FileNotFoundException) {
                 // FileInputStream reports both "missing" and "not readable" this way.
                 return@guard Res.Err(if (file.exists()) ReaderError.PermissionDenied else ReaderError.FileNotFound)
             }
@@ -48,14 +46,13 @@ class Fingerprinter @Inject constructor(
     }
 
     /** Fingerprint of a `content://` or `file://` [uri], opened through [contentResolver] (SAF). */
-    suspend fun fingerprint(contentResolver: ContentResolver, uri: Uri): Res<Fingerprint> =
-        withContext(ioDispatcher) {
-            guard {
-                val pfd = contentResolver.openFileDescriptor(uri, READ_MODE)
-                    ?: return@guard Res.Err(ReaderError.FileNotFound)
-                pfd.use { FileInputStream(it.fileDescriptor).use { stream -> computeFrom(stream) } }
-            }
+    suspend fun fingerprint(contentResolver: ContentResolver, uri: Uri): Res<Fingerprint> = withContext(ioDispatcher) {
+        guard {
+            val pfd = contentResolver.openFileDescriptor(uri, READ_MODE)
+                ?: return@guard Res.Err(ReaderError.FileNotFound)
+            pfd.use { FileInputStream(it.fileDescriptor).use { stream -> computeFrom(stream) } }
         }
+    }
 
     /** Fingerprint of an open [ParcelFileDescriptor]; the caller keeps ownership and closes it. */
     suspend fun fingerprint(pfd: ParcelFileDescriptor): Res<Fingerprint> = fingerprint(pfd.fileDescriptor)
@@ -81,9 +78,9 @@ class Fingerprinter @Inject constructor(
         block()
     } catch (e: CancellationException) {
         throw e
-    } catch (e: FileNotFoundException) {
+    } catch (ignored: FileNotFoundException) {
         Res.Err(ReaderError.FileNotFound)
-    } catch (e: SecurityException) {
+    } catch (ignored: SecurityException) {
         Res.Err(ReaderError.PermissionDenied)
     } catch (e: EOFException) {
         Res.Err(ReaderError.Corrupted("Short read while fingerprinting: ${e.message}"))
