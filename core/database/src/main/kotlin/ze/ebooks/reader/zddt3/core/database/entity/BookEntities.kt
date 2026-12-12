@@ -82,11 +82,7 @@ data class BookFileEntity(
 
 /** Normalized author (LIB-02). `name` is unique so scanners can insert-or-get. */
 @Entity(tableName = "author", indices = [Index(value = ["name"], unique = true)])
-data class AuthorEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,
-    val sortName: String,
-)
+data class AuthorEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String, val sortName: String)
 
 /** n–n book/author link; `position` keeps the author order of the book metadata. */
 @Entity(
@@ -115,7 +111,4 @@ data class BookAuthorEntity(
 )
 
 @Entity(tableName = "series", indices = [Index(value = ["name"], unique = true)])
-data class SeriesEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val name: String,
-)
+data class SeriesEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val name: String)
