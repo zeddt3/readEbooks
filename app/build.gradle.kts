@@ -1,6 +1,8 @@
 plugins {
     id("readebooks.android.application")
     id("readebooks.hilt")
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -12,6 +14,9 @@ android {
         versionName = "0.1.0"
     }
 
+    // BuildConfig.DEBUG gates StrictMode; VERSION_NAME/CODE go into the anonymized crash report (T0.8).
+    buildFeatures.buildConfig = true
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -19,6 +24,13 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+
+    testOptions.unitTests.isIncludeAndroidResources = true
+}
+
+roborazzi {
+    // Golden images are committed next to the tests (record: recordRoborazziDebug, check: verifyRoborazziDebug).
+    outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
 }
 
 dependencies {
@@ -48,6 +60,17 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.profileinstaller)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Debug-only leak detection; never shipped in release (T0.8).
+    debugImplementation(libs.leakcanary.android)
+
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
