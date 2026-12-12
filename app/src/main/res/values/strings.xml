@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default UI language is Vietnamese (docs/specs.md "Quyết định mặc định"). -->
+    <string name="app_name" translatable="false">readEbooks</string>
+    <string name="placeholder_welcome">Thư viện sách của bạn sẽ hiện ở đây.</string>
+</resources>
