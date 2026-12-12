@@ -94,11 +94,14 @@ private fun routeArguments(route: AppRoute): List<String> = when (route) {
         stringResource(R.string.route_arg_kind, stringResource(route.kind.labelRes)),
         stringResource(R.string.route_arg_key, route.key),
     )
+
     is BookDetails -> listOf(stringResource(R.string.route_arg_book_id, route.bookId))
+
     is Reader -> listOf(
         stringResource(R.string.route_arg_book_id, route.bookId),
         stringResource(R.string.route_arg_locator, route.locator ?: stringResource(R.string.route_arg_none)),
     )
+
     Onboarding, Library, Annotations, Settings, Backup, About -> emptyList()
 }
 
