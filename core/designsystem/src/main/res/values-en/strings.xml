@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="designsystem_navigate_up">Navigate up</string>
+    <!-- Preview-only sample texts. -->
+    <string name="designsystem_preview_title">Screen title</string>
+    <string name="designsystem_preview_empty_title">No books yet</string>
+    <string name="designsystem_preview_empty_message">Add a book folder to start reading.</string>
+    <string name="designsystem_preview_empty_action">Choose folder</string>
+</resources>
