@@ -1,13 +1,13 @@
 package ze.ebooks.reader.zddt3.core.testing
 
 import app.cash.turbine.test
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import ze.ebooks.reader.zddt3.core.model.AnnotationColor
 import ze.ebooks.reader.zddt3.core.model.AnnotationType
-import java.io.ByteArrayOutputStream
 
 class FakeAnnotationRepositoryTest {
     private var now = 100L

@@ -1,6 +1,7 @@
 package ze.ebooks.reader.zddt3.core.testing
 
 import app.cash.turbine.test
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -14,7 +15,6 @@ import ze.ebooks.reader.zddt3.domain.BookGroup
 import ze.ebooks.reader.zddt3.domain.BookGroupKind
 import ze.ebooks.reader.zddt3.domain.LibraryQuery
 import ze.ebooks.reader.zddt3.domain.LibrarySort
-import kotlin.time.Duration.Companion.seconds
 
 class FakeLibraryRepositoryTest {
     private val repo = FakeLibraryRepository()
