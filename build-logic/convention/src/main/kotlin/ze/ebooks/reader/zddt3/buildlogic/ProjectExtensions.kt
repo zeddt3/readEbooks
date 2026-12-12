@@ -13,5 +13,4 @@ fun VersionCatalog.lib(alias: String) = findLibrary(alias).get()
 fun VersionCatalog.pluginId(alias: String): String = findPlugin(alias).get().get().pluginId
 
 /** ":feature:reader" -> "ze.ebooks.reader.zddt3.feature.reader" */
-fun Project.defaultNamespace(): String =
-    ProjectConfig.NAMESPACE_ROOT + path.replace(':', '.').replace('-', '_')
+fun Project.defaultNamespace(): String = ProjectConfig.NAMESPACE_ROOT + path.replace(':', '.').replace('-', '_')

@@ -5,7 +5,7 @@ Trạng thái: `todo` · `in progress` · `in review` · `done` · `blocked`. C�
 | ID | Việc | Trạng thái | PR |
 | --- | --- | --- | --- |
 | T0.1 | Khởi tạo repo: version catalog (tra Maven Central, chọn bản stable mới | in review | |
-| T0.2 | CI GitHub Actions: spotless, detekt, lint, unit test, build AAB, cache | todo | |
+| T0.2 | CI GitHub Actions: spotless, detekt, lint, unit test, build AAB, cache | in progress | task/T0.2-ci (WIP, unverified) |
 | T0.3 | Design system Material 3 (sáng/tối), khung 9 route với màn hình placeh | todo | |
 | T0.4 | Room schema v1 đúng Mô hình dữ liệu, DAO, FTS, export schema JSON | todo | |
 | T0.5 | Tạo đúng chữ ký Hợp đồng code + bản fake trong `:core:testing` | in review | task/T0.5-code-contracts |
