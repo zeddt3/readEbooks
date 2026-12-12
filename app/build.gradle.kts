@@ -14,6 +14,9 @@ android {
         versionName = "0.1.0"
     }
 
+    // BuildConfig.DEBUG gates StrictMode; VERSION_NAME/CODE go into the anonymized crash report (T0.8).
+    buildFeatures.buildConfig = true
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -61,6 +64,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.profileinstaller)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Debug-only leak detection; never shipped in release (T0.8).
+    debugImplementation(libs.leakcanary.android)
 
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)

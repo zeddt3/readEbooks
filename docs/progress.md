@@ -11,7 +11,7 @@ Trạng thái: `todo` · `in progress` · `in review` · `done` · `blocked`. C�
 | T0.5 | Tạo đúng chữ ký Hợp đồng code + bản fake trong `:core:testing` | todo | |
 | T0.6 | Script sinh fixtures + task Gradle `generateFixtures` | todo | |
 | T0.7 | Hàm fingerprint theo thuật toán cố định | todo | |
-| T0.8 | Crash reporting opt-in, StrictMode, LeakCanary (debug) | todo | |
+| T0.8 | Crash reporting opt-in, StrictMode, LeakCanary (debug) | in review | task/T0.8-diagnostics (stacked on T0.3) |
 | T1.1 | Onboarding: chọn thư mục sách qua SAF, giữ persisted URI permission, x | todo | |
 | T1.2 | Scanner SAF + MediaStore, lọc định dạng, quét incremental theo mtime,  | todo | |
 | T1.3 | `LibraryRepository` + màn hình Thư viện: lưới/danh sách, tab Đang đọc  | todo | |
