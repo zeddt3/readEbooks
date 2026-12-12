@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="designsystem_navigate_up">Quay lại</string>
+    <!-- Preview-only sample texts. -->
+    <string name="designsystem_preview_title">Tiêu đề màn hình</string>
+    <string name="designsystem_preview_empty_title">Chưa có sách</string>
+    <string name="designsystem_preview_empty_message">Thêm thư mục sách để bắt đầu đọc.</string>
+    <string name="designsystem_preview_empty_action">Chọn thư mục</string>
+</resources>

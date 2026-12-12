@@ -2,5 +2,29 @@
 <resources>
     <!-- Default UI language is Vietnamese (docs/specs.md "Quyết định mặc định"). -->
     <string name="app_name" translatable="false">readEbooks</string>
-    <string name="placeholder_welcome">Thư viện sách của bạn sẽ hiện ở đây.</string>
+
+    <!-- Route (screen) titles: docs/specs.md "Màn hình & điều hướng". -->
+    <string name="route_onboarding">Thiết lập ban đầu</string>
+    <string name="route_library">Thư viện</string>
+    <string name="route_book_list">Sách theo nhóm</string>
+    <string name="route_book_details">Chi tiết sách</string>
+    <string name="route_reader">Trình đọc</string>
+    <string name="route_annotations">Trích dẫn</string>
+    <string name="route_settings">Cài đặt</string>
+    <string name="route_backup">Sao lưu và khôi phục</string>
+    <string name="route_about">Giới thiệu</string>
+
+    <!-- Route arguments shown by placeholder screens (T0.3). -->
+    <string name="route_arg_kind">Nhóm: %1$s</string>
+    <string name="route_arg_key">Khóa: %1$s</string>
+    <string name="route_arg_book_id">Mã sách: %1$d</string>
+    <string name="route_arg_locator">Vị trí: %1$s</string>
+    <string name="route_arg_none">(không có)</string>
+    <string name="book_list_kind_author">Tác giả</string>
+    <string name="book_list_kind_series">Bộ sách</string>
+    <string name="book_list_kind_collection">Bộ sưu tập</string>
+    <string name="book_list_kind_folder">Thư mục</string>
+
+    <string name="placeholder_message">Màn hình này sẽ được xây dựng ở các task sau.</string>
+    <string name="placeholder_go_to">Đi tới</string>
 </resources>
