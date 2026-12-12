@@ -1,0 +1,39 @@
+# Overrides on top of detekt's default config (buildUponDefaultConfig = true).
+# Formatting is enforced by spotless + ktlint, not by detekt-formatting.
+
+complexity:
+  LongParameterList:
+    # Composables take many optional parameters (modifier, colors, callbacks).
+    ignoreAnnotated: ['Composable']
+    ignoreDefaultParameters: true
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignorePrivate: true
+    ignoreAnnotatedFunctions: ['Preview']
+
+naming:
+  FunctionNaming:
+    # @Composable functions are PascalCase; test names may embed AT/spec IDs (AT_13_...).
+    ignoreAnnotated: ['Composable', 'Test', 'ParameterizedTest']
+  TopLevelPropertyNaming:
+    # Compose theme constants (e.g. `val Purple80 = Color(...)`) are PascalCase.
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+style:
+  MagicNumber:
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/testFixtures/**'
+      - '**/benchmark/**'
+      - '**/core/testing/**'
+      - '**/*.kts'
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Preview']
+  UnusedPrivateMember:
+    # @Preview functions are private and only referenced by tooling.
+    ignoreAnnotated: ['Preview']
+  ForbiddenComment:
+    active: false
