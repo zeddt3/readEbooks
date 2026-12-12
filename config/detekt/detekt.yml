@@ -10,7 +10,9 @@ complexity:
     ignoreAnnotated: ['Composable']
   TooManyFunctions:
     ignorePrivate: true
-    ignoreAnnotatedFunctions: ['Preview']
+    ignoreAnnotatedFunctions: ['Preview', 'ThemePreviews']
+    # Room DAOs and Hilt modules naturally hold one function per query / binding.
+    ignoreAnnotated: ['Dao', 'Module']
 
 naming:
   FunctionNaming:
@@ -31,9 +33,9 @@ style:
       - '**/*.kts'
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
-    ignoreAnnotated: ['Preview']
+    ignoreAnnotated: ['Preview', 'ThemePreviews']
   UnusedPrivateMember:
-    # @Preview functions are private and only referenced by tooling.
-    ignoreAnnotated: ['Preview']
+    # Preview functions are private and only referenced by tooling (incl. multi-preview annotations).
+    ignoreAnnotated: ['Preview', 'ThemePreviews']
   ForbiddenComment:
     active: false
