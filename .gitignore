@@ -1,0 +1,25 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Signing / secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Large generated test fixtures (see docs/specs.md "Dữ liệu test")
+core/testing/src/main/**/fixtures/generated/
