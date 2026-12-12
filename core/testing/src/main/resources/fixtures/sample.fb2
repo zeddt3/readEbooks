@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+  <description>
+    <title-info>
+      <genre>prose_contemporary</genre>
+      <author><first-name>Nhóm</first-name><last-name>readEbooks</last-name></author>
+      <book-title>Chuyện Nhỏ Bên Bờ Sông</book-title>
+      <annotation><p>Truyện ngắn tự viết dùng làm dữ liệu kiểm thử.</p></annotation>
+      <date value="2026-01-01">2026</date>
+      <coverpage><image l:href="#river.png"/></coverpage>
+      <lang>vi</lang>
+    </title-info>
+    <document-info>
+      <author><nickname>readEbooks</nickname></author>
+      <program-used>tools/fixtures/make_fixtures.py</program-used>
+      <date value="2026-01-01">2026-01-01</date>
+      <id>readebooks-fixture-fb2-0001</id>
+      <version>1.0</version>
+    </document-info>
+  </description>
+  <body>
+    <title><p>Chuyện Nhỏ Bên Bờ Sông</p></title>
+    <section>
+      <title><p>Chương 1. Buổi sáng ở bến đò</p></title>
+      <image l:href="#river.png"/>
+      <p>Trời vừa hửng sáng, sương còn đọng trên những tàu lá chuối sau nhà. Bà Tư đã nhóm bếp, mùi khói rơm quyện với mùi cơm mới thơm cả một góc xóm.</p>
+      <p>Ở bến đò, ông lái đò già ngồi vấn thuốc, mắt nhìn ra dòng sông đục ngầu phù sa. Ông bảo nước năm nay lên sớm, mùa màng chắc sẽ khá hơn năm ngoái.</p>
+      <section id="s1-1">
+        <title><p>1.1. Người khách lạ</p></title>
+        <p>Một người khách lạ đeo chiếc ba lô cũ bước xuống đò. Anh hỏi đường lên chợ huyện, giọng nói pha chút âm điệu miền Trung.</p>
+        <p>Những đứa trẻ đứng trên bờ tò mò nhìn theo, thì thầm đoán xem anh từ đâu tới.</p>
+      </section>
+      <section id="s1-2">
+        <title><p>1.2. Chiếc đồng hồ quả quýt</p></title>
+        <p>Khi đò cập bến bên kia, người khách móc ra chiếc đồng hồ quả quýt bằng đồng, nắp đã mòn vẹt. Anh nói đó là kỷ vật duy nhất ông nội để lại.</p>
+        <p>Ông lái đò gật đầu, không hỏi thêm. Trên sông này, ai cũng mang theo một câu chuyện riêng.</p>
+      </section>
+    </section>
+    <section>
+      <title><p>Chương 2. Phiên chợ quê</p></title>
+      <p>Chợ huyện họp từ tinh mơ. Tiếng rao hàng, tiếng cười nói, tiếng gà vịt kêu inh ỏi làm cho cả con đường đất đỏ như bừng tỉnh.</p>
+      <p>Người khách dừng lại trước sạp sách cũ của cô Hạnh. Những cuốn sách ố vàng xếp chồng lên nhau, gáy sách in đủ thứ chữ.</p>
+      <section id="s2-1">
+        <title><p>2.1. Cuốn sổ tay</p></title>
+        <p>Anh tìm thấy một cuốn sổ tay bìa da, bên trong là những dòng chữ viết tay nghiêng nghiêng. Trang đầu ghi một địa chỉ ở làng bên kia sông.</p>
+        <p>Cô Hạnh kể cuốn sổ được một ông lão gửi bán từ mùa nước nổi năm trước.<a l:href="#n1" type="note">[1]</a></p>
+      </section>
+    </section>
+    <section>
+      <title><p>Chương 3. Trở về</p></title>
+      <p>Chiều xuống, nắng vàng trải dài trên mặt sông. Người khách quay lại bến đò, tay cầm cuốn sổ tay và chiếc đồng hồ quả quýt.</p>
+      <p>Anh kể cho ông lái đò nghe về địa chỉ trong cuốn sổ. Ông lặng đi một lúc rồi bảo: đó chính là căn nhà cũ của gia đình ông, đã bỏ hoang từ lâu.</p>
+      <p>Hai người ngồi bên nhau cho đến khi mặt trời khuất hẳn sau rặng tre. Câu chuyện về những người đã đi xa cứ thế được kể tiếp, chậm rãi như dòng nước.</p>
+      <p>Đêm ấy, xóm nhỏ bên bờ sông sáng đèn muộn hơn mọi ngày. Người ta bảo, có những cuộc gặp gỡ tưởng tình cờ nhưng thật ra đã được chờ đợi rất lâu.</p>
+      <p>Sáng hôm sau, người khách không đi nữa. Anh ở lại giúp ông lái đò sửa lại mái nhà, và chiếc đồng hồ quả quýt lại bắt đầu chạy.</p>
+    </section>
+  </body>
+  <body name="notes">
+    <title><p>Chú thích</p></title>
+    <section id="n1">
+      <title><p>1</p></title>
+      <p>Mùa nước nổi: thời kỳ nước sông dâng cao hằng năm ở đồng bằng, thường từ tháng bảy đến tháng mười một.</p>
+    </section>
+  </body>
+  <binary id="river.png" content-type="image/png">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</binary>
+</FictionBook>

@@ -1,0 +1,2 @@
+# Test fixtures must stay byte-identical (CRLF line endings, cp1258/UTF-16 text): never normalize.
+src/main/resources/fixtures/** -text -diff

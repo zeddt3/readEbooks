@@ -1,0 +1,12 @@
+# Fixture generator dependencies (tools/fixtures/make_fixtures.py), pinned 2026-12-12.
+# Installed into tools/fixtures/.venv by setup_venv.py (or ./gradlew :core:testing:generateFixtures).
+EbookLib==0.21
+reportlab==5.1.3
+python-docx==1.2.0
+odfpy==1.4.1
+# Transitive dependencies, pinned for reproducible output.
+charset-normalizer==3.5.3
+defusedxml==0.7.1
+lxml==6.2.1
+pillow==13.0.0
+typing_extensions==4.16.0
